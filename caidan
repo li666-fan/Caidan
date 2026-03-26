@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>彩色大字展示</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            padding: 20px;
+        }
+
+        .colorful-text {
+            font-size: 15vw;
+            font-weight: 900;
+            background: linear-gradient(90deg, 
+                #ff6b6b, 
+                #ffd166, 
+                #06d6a0, 
+                #118ab2, 
+                #9d4edd);
+            background-size: 400% 400%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradientShift 8s ease infinite, 
+                       textGlow 3s ease-in-out infinite alternate;
+            line-height: 1;
+            text-shadow: 0 0 30px rgba(255, 255, 255, 0.1);
+            letter-spacing: 2px;
+            text-align: center;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes textGlow {
+            0% { filter: drop-shadow(0 0 10px rgba(255, 107, 107, 0.5)); }
+            100% { filter: drop-shadow(0 0 25px rgba(157, 78, 221, 0.8)); }
+        }
+
+        @media (max-width: 768px) {
+            .colorful-text {
+                font-size: 20vw;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="colorful-text">你是傻蛋</div>
+</body>
+</html>
